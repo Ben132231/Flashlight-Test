@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://bo7ndpxus1h6x"]
+
+[ext_resource type="Script" uid="uid://cdg83n4ciky2l" path="res://Scripts/Player.gd" id="1_8r7yd"]
+[ext_resource type="AudioStream" uid="uid://blggopla1kpq3" path="res://Audio/The Dead Nintendo Wii.ogg" id="2_n6db0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n6db0"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yk4ok"]
+shading_mode = 0
+albedo_color = Color(0, 1, 1, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8r7yd"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1886969049 groups=["PlayerHand"]]
+collision_layer = 2
+script = ExtResource("1_8r7yd")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1037870210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Camera" type="Camera3D" parent="CameraPivot" unique_id=431088941]
+cull_mask = 3
+
+[node name="SpotLight3D" type="SpotLight3D" parent="CameraPivot" unique_id=1818785907]
+light_bake_mode = 0
+spot_range = 8.0
+
+[node name="Head" type="CSGSphere3D" parent="CameraPivot" unique_id=1982091319]
+layers = 4
+radius = 0.3
+radial_segments = 8
+rings = 8
+material = SubResource("StandardMaterial3D_n6db0")
+
+[node name="Head" type="CSGSphere3D" parent="CameraPivot/Head" unique_id=510206760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0822665, 0.039983153, -0.2626581)
+layers = 4
+radius = 0.03
+radial_segments = 8
+rings = 8
+material = SubResource("StandardMaterial3D_yk4ok")
+
+[node name="Head2" type="CSGSphere3D" parent="CameraPivot/Head" unique_id=2113594675]
+transform = Transform3D(3.18, 0, 0, 0, 0.24, 0, 0, 0, 0.24, 0, -0.10099995, -0.2835294)
+layers = 4
+radius = 0.03
+radial_segments = 8
+rings = 8
+material = SubResource("StandardMaterial3D_yk4ok")
+
+[node name="Head3" type="CSGSphere3D" parent="CameraPivot/Head" unique_id=1832553981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.082, 0.03999996, -0.263)
+layers = 4
+radius = 0.03
+radial_segments = 8
+rings = 8
+material = SubResource("StandardMaterial3D_yk4ok")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1102816497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_8r7yd")
+
+[node name="AudioSource" type="AudioStreamPlayer" parent="." unique_id=1758913496]
+stream = ExtResource("2_n6db0")
+
+[node name="Hand" type="CSGSphere3D" parent="." unique_id=650197965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39788967, 0.9188727, 0)
+collision_layer = 0
+collision_mask = 2
+radius = 0.1
+radial_segments = 8
+rings = 8
+material = SubResource("StandardMaterial3D_n6db0")
+
+[node name="Hand2" type="CSGSphere3D" parent="." unique_id=803571072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.40442175, 0.9188727, 0)
+collision_layer = 0
+collision_mask = 2
+radius = 0.1
+radial_segments = 8
+rings = 8
+material = SubResource("StandardMaterial3D_n6db0")

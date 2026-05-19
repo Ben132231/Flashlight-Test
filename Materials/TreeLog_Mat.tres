@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bxgi1nqiyc77r"]
+
+[ext_resource type="Texture2D" uid="uid://37qrxf3yh61r" path="res://Textures/PlaceholderGrid_Tex.png" id="1_wuukx"]
+
+[resource]
+albedo_color = Color(0.22325748, 0.075667895, 0.022704069, 1)
+albedo_texture = ExtResource("1_wuukx")
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

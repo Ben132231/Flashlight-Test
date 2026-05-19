@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://di3rj78pcm5ec"]
+
+[ext_resource type="Material" uid="uid://bxgi1nqiyc77r" path="res://Materials/TreeLog_Mat.tres" id="1_2c6s4"]
+[ext_resource type="Material" uid="uid://x85b873xwjqe" path="res://Materials/TreeLeaves_Mat.tres" id="2_t7qw3"]
+
+[node name="Tree" type="Node3D" unique_id=192976893]
+
+[node name="TreeLog" type="CSGCylinder3D" parent="." unique_id=1109822863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+use_collision = true
+height = 3.5
+material = ExtResource("1_2c6s4")
+
+[node name="TreeLeaves" type="CSGPolygon3D" parent="." unique_id=75028666]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 2.5, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("2_t7qw3")
+
+[node name="TreeLeaves2" type="CSGPolygon3D" parent="." unique_id=951256732]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 3, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("2_t7qw3")
+
+[node name="TreeLeaves3" type="CSGPolygon3D" parent="." unique_id=1550555349]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 3.5, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("2_t7qw3")

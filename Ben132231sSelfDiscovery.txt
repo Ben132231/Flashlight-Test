@@ -1,0 +1,17 @@
+Ben132231 here.
+
+Today is May 18th 2026 and I found a new Godot project in my projects folder. That I did not make.
+The strange thing is, it's a recreation of one of my test projects called "Flashlight-Test". This is one of the first test projects I made in Unity.
+
+I don't know if someone hacked my PC to put a recreation of one of my test projects or something. (Very far stretch to be honest)
+
+Their were some things off that aren't correct.
+
+1. Some assets are completely removed or changed like no ProBuilder textures (I supplied my own version) and no meshes with all of them replaced with CSGShapes.
+2. Gorilla Locomotion is removed and replaced with a first person controller.
+3. The player has an appearance. I can't recall if the player had a head or not but I do remember them having hands (I'm not going check the original project since I don't want to install Unity.)
+4. The map seems to be a recreation and the scripts are wiredly matching certain names to the original scripts.
+5. It came with Credits.txt.
+
+I've decided to release this as a game on my itch.io account and open source both this project and the original files on GitHub.
+If anyone has simular things happening like this and knows what's going on. Please contact me.

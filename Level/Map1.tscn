@@ -1,0 +1,1204 @@
+[gd_scene format=3 uid="uid://dl2u6efuarxj0"]
+
+[ext_resource type="PackedScene" uid="uid://bo7ndpxus1h6x" path="res://Objects/Player.tscn" id="1_ginvy"]
+[ext_resource type="Script" uid="uid://oxt2x16ckhcf" path="res://Scripts/RandomStartupEvent.gd" id="1_u54vs"]
+[ext_resource type="Material" uid="uid://c8oa2g8oy2m5e" path="res://Materials/White_Mat.tres" id="2_oah0x"]
+[ext_resource type="Material" uid="uid://b2l4aljmmuut5" path="res://Materials/Grass_Mat.tres" id="2_wpd4a"]
+[ext_resource type="Material" uid="uid://ctooidyi4ooov" path="res://Materials/Sidewalk_Mat.tres" id="3_tu8t3"]
+[ext_resource type="Material" uid="uid://d23vbov57pbsq" path="res://Materials/Dirt_Mat.tres" id="3_wyqwy"]
+[ext_resource type="Material" uid="uid://cfke7wrta06us" path="res://Materials/Road_Mat.tres" id="4_tu8t3"]
+[ext_resource type="Material" uid="uid://ca47muh7pkyhb" path="res://Materials/Black_Mat.tres" id="6_venwp"]
+[ext_resource type="Material" uid="uid://bxgi1nqiyc77r" path="res://Materials/TreeLog_Mat.tres" id="8_pbvuk"]
+[ext_resource type="Material" uid="uid://7yt7cp7dd85l" path="res://Materials/Red_Mat.tres" id="8_wyly5"]
+[ext_resource type="Material" uid="uid://x85b873xwjqe" path="res://Materials/TreeLeaves_Mat.tres" id="9_uukrp"]
+[ext_resource type="Material" uid="uid://bel4qm4xrt7er" path="res://Materials/Blue_Mat.tres" id="9_xcki6"]
+[ext_resource type="Material" uid="uid://bq3xmn17xul7l" path="res://Materials/Green_Mat.tres" id="11_610wo"]
+[ext_resource type="Material" uid="uid://c4d610hcpvk0l" path="res://Materials/Eyes_Mat.tres" id="11_hscal"]
+[ext_resource type="Material" uid="uid://ccpysldlkrkxh" path="res://Materials/Yellow_Mat.tres" id="12_puow7"]
+[ext_resource type="Texture2D" uid="uid://dayfb78g1njxo" path="res://Textures/EyeFigure.png" id="13_mjh7x"]
+[ext_resource type="Script" uid="uid://dlgixwr5uppm1" path="res://Scripts/EnableGlitchnessManager.gd" id="13_upb4y"]
+[ext_resource type="ArrayMesh" uid="uid://r1hl0qdllldf" path="res://Meshes/Mirror.res" id="13_uukrp"]
+[ext_resource type="AudioStream" uid="uid://cxr1khme1t8kw" path="res://Audio/GlitchesStart.ogg" id="15_u54vs"]
+[ext_resource type="AudioStream" uid="uid://cs3nakwqbht0f" path="res://Audio/Gltich1.ogg" id="18_otbbw"]
+[ext_resource type="AudioStream" uid="uid://cclmgk4ueyb3t" path="res://Audio/Gltich2.ogg" id="19_0x2xo"]
+[ext_resource type="AudioStream" uid="uid://bqrl2wbkjtmdg" path="res://Audio/Gltich3.ogg" id="20_ajdu3"]
+[ext_resource type="AudioStream" uid="uid://ckvs0u408q1r7" path="res://Audio/Glitch4.ogg" id="21_08xqs"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_puow7"]
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(0, 0, 0, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0, 0, 0, 1)
+energy_multiplier = 0.0
+
+[sub_resource type="Sky" id="Sky_mjh7x"]
+sky_material = SubResource("ProceduralSkyMaterial_puow7")
+
+[sub_resource type="Environment" id="Environment_iw8yt"]
+background_mode = 1
+sky = SubResource("Sky_mjh7x")
+ambient_light_source = 2
+reflected_light_source = 1
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0, 0, 0, 1)
+fog_density = 1.0
+fog_depth_begin = 1.0
+fog_depth_end = 30.0
+volumetric_fog_density = 1.0
+volumetric_fog_albedo = Color(0, 0, 0, 1)
+volumetric_fog_emission_energy = 0.0
+volumetric_fog_gi_inject = 0.0
+volumetric_fog_length = 1.0
+volumetric_fog_temporal_reprojection_enabled = false
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_uukrp"]
+viewport_path = NodePath("Map/House8/Mirror/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vd2gs"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_uukrp")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mjh7x"]
+size = Vector3(1, 2.4, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_otbbw"]
+size = Vector3(244, 125, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0x2xo"]
+size = Vector3(1, 125, 501)
+
+[node name="Map1" type="Node3D" unique_id=1914758676]
+script = ExtResource("1_u54vs")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2029555277]
+environment = SubResource("Environment_iw8yt")
+
+[node name="Player" parent="." unique_id=1886969049 instance=ExtResource("1_ginvy")]
+
+[node name="Map" type="Node3D" parent="." unique_id=95720586]
+
+[node name="Grass" type="CSGBox3D" parent="Map" unique_id=374875092]
+use_collision = true
+size = Vector3(500, 0, 500)
+material = ExtResource("2_wpd4a")
+
+[node name="DirtRoad" type="CSGBox3D" parent="Map" unique_id=1488863559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -87, 0.05, 0)
+use_collision = true
+size = Vector3(160, 0.1, 5)
+material = ExtResource("3_wyqwy")
+
+[node name="DirtRoad2" type="CSGBox3D" parent="Map" unique_id=258018647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0.05, 43)
+use_collision = true
+size = Vector3(5, 0.1, 81)
+material = ExtResource("3_wyqwy")
+
+[node name="DirtRoad3" type="CSGBox3D" parent="Map" unique_id=807802302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.5, 0.05, 81)
+use_collision = true
+size = Vector3(46, 0.1, 5)
+material = ExtResource("3_wyqwy")
+
+[node name="DirtRoad4" type="CSGBox3D" parent="Map" unique_id=138184972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -91, 0.05, 138.5)
+use_collision = true
+size = Vector3(5, 0.1, 120)
+material = ExtResource("3_wyqwy")
+
+[node name="Road" type="CSGBox3D" parent="Map" unique_id=1578318685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.1, 0)
+use_collision = true
+size = Vector3(2, 0.2, 550)
+material = ExtResource("3_tu8t3")
+
+[node name="Road2" type="CSGBox3D" parent="Map" unique_id=96577628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.1, 0)
+use_collision = true
+size = Vector3(2, 0.2, 550)
+material = ExtResource("3_tu8t3")
+
+[node name="Road3" type="CSGBox3D" parent="Map" unique_id=1075414952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+use_collision = true
+size = Vector3(10, 0.2, 550)
+material = ExtResource("4_tu8t3")
+
+[node name="EntityPlatformStep" type="CSGPolygon3D" parent="Map" unique_id=879126582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -195, 0, 2.5)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 3, 4, 0)
+depth = 5.0
+material = ExtResource("6_venwp")
+
+[node name="EntityPlatform" type="CSGBox3D" parent="Map" unique_id=1664030130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -206, 1.5, 0)
+use_collision = true
+size = Vector3(22, 3, 15)
+material = ExtResource("6_venwp")
+
+[node name="Tree" type="Node3D" parent="Map" unique_id=192976893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 10)
+
+[node name="TreeLog" type="CSGCylinder3D" parent="Map/Tree" unique_id=1109822863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+use_collision = true
+height = 3.5
+material = ExtResource("8_pbvuk")
+
+[node name="TreeLeaves" type="CSGPolygon3D" parent="Map/Tree" unique_id=75028666]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 2.5, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("9_uukrp")
+
+[node name="TreeLeaves2" type="CSGPolygon3D" parent="Map/Tree" unique_id=951256732]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 3, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("9_uukrp")
+
+[node name="TreeLeaves3" type="CSGPolygon3D" parent="Map/Tree" unique_id=1550555349]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 3.5, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("9_uukrp")
+
+[node name="Tree2" type="Node3D" parent="Map" unique_id=172779201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 10)
+
+[node name="TreeLog" type="CSGCylinder3D" parent="Map/Tree2" unique_id=883897376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+use_collision = true
+height = 3.5
+material = ExtResource("8_pbvuk")
+
+[node name="TreeLeaves" type="CSGPolygon3D" parent="Map/Tree2" unique_id=600359130]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 2.5, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("9_uukrp")
+
+[node name="TreeLeaves2" type="CSGPolygon3D" parent="Map/Tree2" unique_id=1471874389]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 3, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("9_uukrp")
+
+[node name="TreeLeaves3" type="CSGPolygon3D" parent="Map/Tree2" unique_id=1128195919]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 3.5, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("9_uukrp")
+
+[node name="Tree3" type="Node3D" parent="Map" unique_id=229385342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -10)
+
+[node name="TreeLog" type="CSGCylinder3D" parent="Map/Tree3" unique_id=832825002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+use_collision = true
+height = 3.5
+material = ExtResource("8_pbvuk")
+
+[node name="TreeLeaves" type="CSGPolygon3D" parent="Map/Tree3" unique_id=910385027]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 2.5, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("9_uukrp")
+
+[node name="TreeLeaves2" type="CSGPolygon3D" parent="Map/Tree3" unique_id=2015839854]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 3, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("9_uukrp")
+
+[node name="TreeLeaves3" type="CSGPolygon3D" parent="Map/Tree3" unique_id=773967287]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 3.5, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("9_uukrp")
+
+[node name="Tree5" type="Node3D" parent="Map" unique_id=1543611487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
+
+[node name="TreeLog" type="CSGCylinder3D" parent="Map/Tree5" unique_id=1072063961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+use_collision = true
+height = 3.5
+material = ExtResource("8_pbvuk")
+
+[node name="TreeLeaves" type="CSGPolygon3D" parent="Map/Tree5" unique_id=38264337]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 2.5, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("9_uukrp")
+
+[node name="TreeLeaves2" type="CSGPolygon3D" parent="Map/Tree5" unique_id=563927479]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 3, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("9_uukrp")
+
+[node name="TreeLeaves3" type="CSGPolygon3D" parent="Map/Tree5" unique_id=1356226744]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 3.5, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("9_uukrp")
+
+[node name="Tree4" type="Node3D" parent="Map" unique_id=1624778483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -10)
+
+[node name="TreeLog" type="CSGCylinder3D" parent="Map/Tree4" unique_id=2120139892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+use_collision = true
+height = 3.5
+material = ExtResource("8_pbvuk")
+
+[node name="TreeLeaves" type="CSGPolygon3D" parent="Map/Tree4" unique_id=2100498278]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 2.5, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("9_uukrp")
+
+[node name="TreeLeaves2" type="CSGPolygon3D" parent="Map/Tree4" unique_id=56588875]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 3, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("9_uukrp")
+
+[node name="TreeLeaves3" type="CSGPolygon3D" parent="Map/Tree4" unique_id=671991654]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 3.5, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("9_uukrp")
+
+[node name="Tree6" type="Node3D" parent="Map" unique_id=1834114367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -20)
+
+[node name="TreeLog" type="CSGCylinder3D" parent="Map/Tree6" unique_id=451903222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+use_collision = true
+height = 3.5
+material = ExtResource("8_pbvuk")
+
+[node name="TreeLeaves" type="CSGPolygon3D" parent="Map/Tree6" unique_id=221508632]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 2.5, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("9_uukrp")
+
+[node name="TreeLeaves2" type="CSGPolygon3D" parent="Map/Tree6" unique_id=783600832]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 3, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("9_uukrp")
+
+[node name="TreeLeaves3" type="CSGPolygon3D" parent="Map/Tree6" unique_id=155164251]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 3.5, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("9_uukrp")
+
+[node name="Tree7" type="Node3D" parent="Map" unique_id=622830497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -20)
+
+[node name="TreeLog" type="CSGCylinder3D" parent="Map/Tree7" unique_id=140735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+use_collision = true
+height = 3.5
+material = ExtResource("8_pbvuk")
+
+[node name="TreeLeaves" type="CSGPolygon3D" parent="Map/Tree7" unique_id=1968281500]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 2.5, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("9_uukrp")
+
+[node name="TreeLeaves2" type="CSGPolygon3D" parent="Map/Tree7" unique_id=1668907131]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 3, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("9_uukrp")
+
+[node name="TreeLeaves3" type="CSGPolygon3D" parent="Map/Tree7" unique_id=1799967983]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 3.5, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("9_uukrp")
+
+[node name="Tree8" type="Node3D" parent="Map" unique_id=968704196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -30)
+
+[node name="TreeLog" type="CSGCylinder3D" parent="Map/Tree8" unique_id=189215397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+use_collision = true
+height = 3.5
+material = ExtResource("8_pbvuk")
+
+[node name="TreeLeaves" type="CSGPolygon3D" parent="Map/Tree8" unique_id=997842710]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 2.5, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("9_uukrp")
+
+[node name="TreeLeaves2" type="CSGPolygon3D" parent="Map/Tree8" unique_id=1583609016]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 3, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("9_uukrp")
+
+[node name="TreeLeaves3" type="CSGPolygon3D" parent="Map/Tree8" unique_id=702557537]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 3.5, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("9_uukrp")
+
+[node name="Tree9" type="Node3D" parent="Map" unique_id=325073585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -30)
+
+[node name="TreeLog" type="CSGCylinder3D" parent="Map/Tree9" unique_id=404174149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+use_collision = true
+height = 3.5
+material = ExtResource("8_pbvuk")
+
+[node name="TreeLeaves" type="CSGPolygon3D" parent="Map/Tree9" unique_id=1236131286]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 2.5, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("9_uukrp")
+
+[node name="TreeLeaves2" type="CSGPolygon3D" parent="Map/Tree9" unique_id=1570565585]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 3, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("9_uukrp")
+
+[node name="TreeLeaves3" type="CSGPolygon3D" parent="Map/Tree9" unique_id=45916954]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 3.5, 0)
+polygon = PackedVector2Array(0, 0, 0, 3.5, 2.5, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 4
+material = ExtResource("9_uukrp")
+
+[node name="House" type="Node3D" parent="Map" unique_id=1587040526]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -17, 0, -45)
+
+[node name="Floor" type="CSGBox3D" parent="Map/House" unique_id=531819137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.5)
+use_collision = true
+size = Vector3(15, 0.5, 15)
+material = ExtResource("2_oah0x")
+
+[node name="Wall" type="CSGBox3D" parent="Map/House" unique_id=795506703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.25, 3, -0.5)
+use_collision = true
+size = Vector3(0.5, 5, 15)
+material = ExtResource("8_wyly5")
+
+[node name="Wall2" type="CSGBox3D" parent="Map/House" unique_id=1634456632]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.25, 3, -0.5)
+use_collision = true
+size = Vector3(0.5, 5, 15)
+material = ExtResource("8_wyly5")
+
+[node name="Wall3" type="CSGBox3D" parent="Map/House" unique_id=1985746924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 3, 6.75)
+use_collision = true
+size = Vector3(5.5, 5, 0.5)
+material = ExtResource("8_wyly5")
+
+[node name="Wall4" type="CSGBox3D" parent="Map/House" unique_id=1526848366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 3, 6.75)
+use_collision = true
+size = Vector3(5.5, 5, 0.5)
+material = ExtResource("8_wyly5")
+
+[node name="Wall6" type="CSGBox3D" parent="Map/House" unique_id=1351091859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -7.75)
+use_collision = true
+size = Vector3(14, 5, 0.5)
+material = ExtResource("8_wyly5")
+
+[node name="Wall5" type="CSGBox3D" parent="Map/House" unique_id=1494529451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 6.75)
+use_collision = true
+size = Vector3(3, 1, 0.5)
+material = ExtResource("8_wyly5")
+
+[node name="Roof" type="CSGPolygon3D" parent="Map/House" unique_id=2085539560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 8)
+use_collision = true
+polygon = PackedVector2Array(-8.5, 0, 0, 6, 8.5, 0)
+depth = 17.0
+material = ExtResource("2_oah0x")
+
+[node name="Ramp" type="CSGPolygon3D" parent="Map/House" unique_id=658257728]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.5, 0, 8)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 1, 0.5, 1, 0)
+depth = 3.0
+material = ExtResource("2_oah0x")
+
+[node name="Light" type="OmniLight3D" parent="Map/House" unique_id=1886710155]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 3, 0)
+light_bake_mode = 0
+omni_range = 8.0
+
+[node name="House8" type="Node3D" parent="Map" unique_id=1659738921]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 17, 0, -108)
+
+[node name="Floor" type="CSGBox3D" parent="Map/House8" unique_id=83845042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.5)
+use_collision = true
+size = Vector3(15, 0.5, 15)
+material = ExtResource("2_oah0x")
+
+[node name="Wall" type="CSGBox3D" parent="Map/House8" unique_id=1255430924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.25, 3, -0.5)
+use_collision = true
+size = Vector3(0.5, 5, 15)
+material = ExtResource("8_wyly5")
+
+[node name="Wall7" type="CSGBox3D" parent="Map/House8" unique_id=819844737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -0.49998093)
+layers = 4
+flip_faces = true
+size = Vector3(13.98, 4.98, 13.98)
+material = ExtResource("11_hscal")
+
+[node name="Wall2" type="CSGBox3D" parent="Map/House8" unique_id=1543930111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.25, 3, -0.5)
+use_collision = true
+size = Vector3(0.5, 5, 15)
+material = ExtResource("8_wyly5")
+
+[node name="Wall3" type="CSGBox3D" parent="Map/House8" unique_id=1847322019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 3, 6.75)
+use_collision = true
+size = Vector3(5.5, 5, 0.5)
+material = ExtResource("8_wyly5")
+
+[node name="Wall4" type="CSGBox3D" parent="Map/House8" unique_id=792360445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 3, 6.75)
+use_collision = true
+size = Vector3(5.5, 5, 0.5)
+material = ExtResource("8_wyly5")
+
+[node name="Wall6" type="CSGBox3D" parent="Map/House8" unique_id=1556738455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -7.75)
+use_collision = true
+size = Vector3(14, 5, 0.5)
+material = ExtResource("8_wyly5")
+
+[node name="Wall5" type="CSGBox3D" parent="Map/House8" unique_id=1594632566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 6.75)
+use_collision = true
+size = Vector3(3, 1, 0.5)
+material = ExtResource("8_wyly5")
+
+[node name="Roof" type="CSGPolygon3D" parent="Map/House8" unique_id=917707709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 8)
+use_collision = true
+polygon = PackedVector2Array(-8.5, 0, 0, 6, 8.5, 0)
+depth = 17.0
+material = ExtResource("2_oah0x")
+
+[node name="Ramp" type="CSGPolygon3D" parent="Map/House8" unique_id=555351682]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.5, 0, 8)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 1, 0.5, 1, 0)
+depth = 3.0
+material = ExtResource("2_oah0x")
+
+[node name="Light" type="OmniLight3D" parent="Map/House8" unique_id=1219441830]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 3, 0)
+light_bake_mode = 0
+omni_range = 8.0
+
+[node name="Mirror" type="Node3D" parent="Map/House8" unique_id=999283644]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Map/House8/Mirror" unique_id=1374568017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.20000076)
+mesh = ExtResource("13_uukrp")
+surface_material_override/0 = ExtResource("8_wyly5")
+surface_material_override/1 = SubResource("StandardMaterial3D_vd2gs")
+
+[node name="SubViewport" type="SubViewport" parent="Map/House8/Mirror" unique_id=1614732030]
+
+[node name="Camera3D" type="Camera3D" parent="Map/House8/Mirror/SubViewport" unique_id=1700041249]
+transform = Transform3D(1.3020897e-07, 0.23021959, 0.97313875, -1.554953e-08, 0.97313875, -0.23021959, -1, 1.4844808e-08, 1.302912e-07, 16.918423, 1.6391863, -108)
+cull_mask = 5
+
+[node name="House2" type="Node3D" parent="Map" unique_id=1110199984]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -17, 0, -65)
+
+[node name="Floor" type="CSGBox3D" parent="Map/House2" unique_id=1629106757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.5)
+use_collision = true
+size = Vector3(15, 0.5, 15)
+material = ExtResource("2_oah0x")
+
+[node name="Wall" type="CSGBox3D" parent="Map/House2" unique_id=762478483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.25, 3, -0.5)
+use_collision = true
+size = Vector3(0.5, 5, 15)
+material = ExtResource("9_xcki6")
+
+[node name="Wall2" type="CSGBox3D" parent="Map/House2" unique_id=273868860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.25, 3, -0.5)
+use_collision = true
+size = Vector3(0.5, 5, 15)
+material = ExtResource("9_xcki6")
+
+[node name="Wall3" type="CSGBox3D" parent="Map/House2" unique_id=1881389944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 3, 6.75)
+use_collision = true
+size = Vector3(5.5, 5, 0.5)
+material = ExtResource("9_xcki6")
+
+[node name="Wall4" type="CSGBox3D" parent="Map/House2" unique_id=1368663993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 3, 6.75)
+use_collision = true
+size = Vector3(5.5, 5, 0.5)
+material = ExtResource("9_xcki6")
+
+[node name="Wall6" type="CSGBox3D" parent="Map/House2" unique_id=1444401281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -7.75)
+use_collision = true
+size = Vector3(14, 5, 0.5)
+material = ExtResource("9_xcki6")
+
+[node name="Wall5" type="CSGBox3D" parent="Map/House2" unique_id=1989844477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 6.75)
+use_collision = true
+size = Vector3(3, 1, 0.5)
+material = ExtResource("9_xcki6")
+
+[node name="Roof" type="CSGPolygon3D" parent="Map/House2" unique_id=944978657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 8)
+use_collision = true
+polygon = PackedVector2Array(-8.5, 0, 0, 6, 8.5, 0)
+depth = 17.0
+material = ExtResource("2_oah0x")
+
+[node name="Ramp" type="CSGPolygon3D" parent="Map/House2" unique_id=1043222394]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.5, 0, 8)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 1, 0.5, 1, 0)
+depth = 3.0
+material = ExtResource("2_oah0x")
+
+[node name="Light" type="OmniLight3D" parent="Map/House2" unique_id=2007994796]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 3, 0)
+light_bake_mode = 0
+omni_range = 8.0
+
+[node name="House7" type="Node3D" parent="Map" unique_id=843046228]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 17, 0, -86)
+
+[node name="Floor" type="CSGBox3D" parent="Map/House7" unique_id=1424039963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.5)
+use_collision = true
+size = Vector3(15, 0.5, 15)
+material = ExtResource("2_oah0x")
+
+[node name="Wall" type="CSGBox3D" parent="Map/House7" unique_id=1596526593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.25, 3, -0.5)
+use_collision = true
+size = Vector3(0.5, 5, 15)
+material = ExtResource("9_xcki6")
+
+[node name="Wall2" type="CSGBox3D" parent="Map/House7" unique_id=802448874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.25, 3, -0.5)
+use_collision = true
+size = Vector3(0.5, 5, 15)
+material = ExtResource("9_xcki6")
+
+[node name="Wall3" type="CSGBox3D" parent="Map/House7" unique_id=841644309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 3, 6.75)
+use_collision = true
+size = Vector3(5.5, 5, 0.5)
+material = ExtResource("9_xcki6")
+
+[node name="Wall4" type="CSGBox3D" parent="Map/House7" unique_id=1875049117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 3, 6.75)
+use_collision = true
+size = Vector3(5.5, 5, 0.5)
+material = ExtResource("9_xcki6")
+
+[node name="Wall6" type="CSGBox3D" parent="Map/House7" unique_id=1369896759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -7.75)
+use_collision = true
+size = Vector3(14, 5, 0.5)
+material = ExtResource("9_xcki6")
+
+[node name="Wall5" type="CSGBox3D" parent="Map/House7" unique_id=833954337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 6.75)
+use_collision = true
+size = Vector3(3, 1, 0.5)
+material = ExtResource("9_xcki6")
+
+[node name="Roof" type="CSGPolygon3D" parent="Map/House7" unique_id=2050286763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 8)
+use_collision = true
+polygon = PackedVector2Array(-8.5, 0, 0, 6, 8.5, 0)
+depth = 17.0
+material = ExtResource("2_oah0x")
+
+[node name="Ramp" type="CSGPolygon3D" parent="Map/House7" unique_id=2131558266]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.5, 0, 8)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 1, 0.5, 1, 0)
+depth = 3.0
+material = ExtResource("2_oah0x")
+
+[node name="Light" type="OmniLight3D" parent="Map/House7" unique_id=802824941]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 3, 0)
+light_bake_mode = 0
+omni_range = 8.0
+
+[node name="House3" type="Node3D" parent="Map" unique_id=135055914]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -17, 0, -86)
+
+[node name="Floor" type="CSGBox3D" parent="Map/House3" unique_id=184763116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.5)
+use_collision = true
+size = Vector3(15, 0.5, 15)
+material = ExtResource("2_oah0x")
+
+[node name="Wall" type="CSGBox3D" parent="Map/House3" unique_id=1767476315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.25, 3, -0.5)
+use_collision = true
+size = Vector3(0.5, 5, 15)
+material = ExtResource("11_610wo")
+
+[node name="Wall2" type="CSGBox3D" parent="Map/House3" unique_id=690964357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.25, 3, -0.5)
+use_collision = true
+size = Vector3(0.5, 5, 15)
+material = ExtResource("11_610wo")
+
+[node name="Wall3" type="CSGBox3D" parent="Map/House3" unique_id=1070909973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 3, 6.75)
+use_collision = true
+size = Vector3(5.5, 5, 0.5)
+material = ExtResource("11_610wo")
+
+[node name="Wall4" type="CSGBox3D" parent="Map/House3" unique_id=457537669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 3, 6.75)
+use_collision = true
+size = Vector3(5.5, 5, 0.5)
+material = ExtResource("11_610wo")
+
+[node name="Wall6" type="CSGBox3D" parent="Map/House3" unique_id=1429484940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -7.75)
+use_collision = true
+size = Vector3(14, 5, 0.5)
+material = ExtResource("11_610wo")
+
+[node name="Wall5" type="CSGBox3D" parent="Map/House3" unique_id=1103104261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 6.75)
+use_collision = true
+size = Vector3(3, 1, 0.5)
+material = ExtResource("11_610wo")
+
+[node name="Roof" type="CSGPolygon3D" parent="Map/House3" unique_id=34566008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 8)
+use_collision = true
+polygon = PackedVector2Array(-8.5, 0, 0, 6, 8.5, 0)
+depth = 17.0
+material = ExtResource("2_oah0x")
+
+[node name="Ramp" type="CSGPolygon3D" parent="Map/House3" unique_id=410304169]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.5, 0, 8)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 1, 0.5, 1, 0)
+depth = 3.0
+material = ExtResource("2_oah0x")
+
+[node name="Light" type="OmniLight3D" parent="Map/House3" unique_id=1367395258]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 3, 0)
+light_bake_mode = 0
+omni_range = 8.0
+
+[node name="House6" type="Node3D" parent="Map" unique_id=1284385446]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 17, 0, -65)
+
+[node name="Floor" type="CSGBox3D" parent="Map/House6" unique_id=1688531887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.5)
+use_collision = true
+size = Vector3(15, 0.5, 15)
+material = ExtResource("2_oah0x")
+
+[node name="Wall" type="CSGBox3D" parent="Map/House6" unique_id=677205558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.25, 3, -0.5)
+use_collision = true
+size = Vector3(0.5, 5, 15)
+material = ExtResource("11_610wo")
+
+[node name="Wall2" type="CSGBox3D" parent="Map/House6" unique_id=30225195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.25, 3, -0.5)
+use_collision = true
+size = Vector3(0.5, 5, 15)
+material = ExtResource("11_610wo")
+
+[node name="Wall3" type="CSGBox3D" parent="Map/House6" unique_id=1637007665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 3, 6.75)
+use_collision = true
+size = Vector3(5.5, 5, 0.5)
+material = ExtResource("11_610wo")
+
+[node name="Wall4" type="CSGBox3D" parent="Map/House6" unique_id=321785490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 3, 6.75)
+use_collision = true
+size = Vector3(5.5, 5, 0.5)
+material = ExtResource("11_610wo")
+
+[node name="Wall6" type="CSGBox3D" parent="Map/House6" unique_id=759734184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -7.75)
+use_collision = true
+size = Vector3(14, 5, 0.5)
+material = ExtResource("11_610wo")
+
+[node name="Wall5" type="CSGBox3D" parent="Map/House6" unique_id=195821357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 6.75)
+use_collision = true
+size = Vector3(3, 1, 0.5)
+material = ExtResource("11_610wo")
+
+[node name="Roof" type="CSGPolygon3D" parent="Map/House6" unique_id=328675562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 8)
+use_collision = true
+polygon = PackedVector2Array(-8.5, 0, 0, 6, 8.5, 0)
+depth = 17.0
+material = ExtResource("2_oah0x")
+
+[node name="Ramp" type="CSGPolygon3D" parent="Map/House6" unique_id=1812598178]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.5, 0, 8)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 1, 0.5, 1, 0)
+depth = 3.0
+material = ExtResource("2_oah0x")
+
+[node name="Light" type="OmniLight3D" parent="Map/House6" unique_id=1202232651]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 3, 0)
+light_bake_mode = 0
+omni_range = 8.0
+
+[node name="House4" type="Node3D" parent="Map" unique_id=128368547]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -17, 0, -108)
+
+[node name="Floor" type="CSGBox3D" parent="Map/House4" unique_id=835582502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.5)
+use_collision = true
+size = Vector3(15, 0.5, 15)
+material = ExtResource("2_oah0x")
+
+[node name="Wall" type="CSGBox3D" parent="Map/House4" unique_id=1696638307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.25, 3, -0.5)
+use_collision = true
+size = Vector3(0.5, 5, 15)
+material = ExtResource("12_puow7")
+
+[node name="Wall2" type="CSGBox3D" parent="Map/House4" unique_id=1463998368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.25, 3, -0.5)
+use_collision = true
+size = Vector3(0.5, 5, 15)
+material = ExtResource("12_puow7")
+
+[node name="Wall3" type="CSGBox3D" parent="Map/House4" unique_id=24058089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 3, 6.75)
+use_collision = true
+size = Vector3(5.5, 5, 0.5)
+material = ExtResource("12_puow7")
+
+[node name="Wall4" type="CSGBox3D" parent="Map/House4" unique_id=2057182895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 3, 6.75)
+use_collision = true
+size = Vector3(5.5, 5, 0.5)
+material = ExtResource("12_puow7")
+
+[node name="Wall6" type="CSGBox3D" parent="Map/House4" unique_id=840716330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -7.75)
+use_collision = true
+size = Vector3(14, 5, 0.5)
+material = ExtResource("12_puow7")
+
+[node name="Wall5" type="CSGBox3D" parent="Map/House4" unique_id=1536305263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 6.75)
+use_collision = true
+size = Vector3(3, 1, 0.5)
+material = ExtResource("12_puow7")
+
+[node name="Roof" type="CSGPolygon3D" parent="Map/House4" unique_id=572075659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 8)
+use_collision = true
+polygon = PackedVector2Array(-8.5, 0, 0, 6, 8.5, 0)
+depth = 17.0
+material = ExtResource("2_oah0x")
+
+[node name="Ramp" type="CSGPolygon3D" parent="Map/House4" unique_id=739474155]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.5, 0, 8)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 1, 0.5, 1, 0)
+depth = 3.0
+material = ExtResource("2_oah0x")
+
+[node name="Light" type="OmniLight3D" parent="Map/House4" unique_id=1670573006]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 3, 0)
+light_bake_mode = 0
+omni_range = 8.0
+
+[node name="House5" type="Node3D" parent="Map" unique_id=682269577]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 17, 0, -44)
+
+[node name="Floor" type="CSGBox3D" parent="Map/House5" unique_id=1865882102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.5)
+use_collision = true
+size = Vector3(15, 0.5, 15)
+material = ExtResource("2_oah0x")
+
+[node name="Wall" type="CSGBox3D" parent="Map/House5" unique_id=407594555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.25, 3, -0.5)
+use_collision = true
+size = Vector3(0.5, 5, 15)
+material = ExtResource("12_puow7")
+
+[node name="Wall2" type="CSGBox3D" parent="Map/House5" unique_id=2135046056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.25, 3, -0.5)
+use_collision = true
+size = Vector3(0.5, 5, 15)
+material = ExtResource("12_puow7")
+
+[node name="Wall3" type="CSGBox3D" parent="Map/House5" unique_id=2087972566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 3, 6.75)
+use_collision = true
+size = Vector3(5.5, 5, 0.5)
+material = ExtResource("12_puow7")
+
+[node name="Wall4" type="CSGBox3D" parent="Map/House5" unique_id=1004983584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 3, 6.75)
+use_collision = true
+size = Vector3(5.5, 5, 0.5)
+material = ExtResource("12_puow7")
+
+[node name="Wall6" type="CSGBox3D" parent="Map/House5" unique_id=273752137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -7.75)
+use_collision = true
+size = Vector3(14, 5, 0.5)
+material = ExtResource("12_puow7")
+
+[node name="Wall5" type="CSGBox3D" parent="Map/House5" unique_id=775361032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 6.75)
+use_collision = true
+size = Vector3(3, 1, 0.5)
+material = ExtResource("12_puow7")
+
+[node name="Roof" type="CSGPolygon3D" parent="Map/House5" unique_id=340660337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 8)
+use_collision = true
+polygon = PackedVector2Array(-8.5, 0, 0, 6, 8.5, 0)
+depth = 17.0
+material = ExtResource("2_oah0x")
+
+[node name="Ramp" type="CSGPolygon3D" parent="Map/House5" unique_id=1780954853]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.5, 0, 8)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 1, 0.5, 1, 0)
+depth = 3.0
+material = ExtResource("2_oah0x")
+
+[node name="Light" type="OmniLight3D" parent="Map/House5" unique_id=946865449]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 3, 0)
+light_bake_mode = 0
+omni_range = 8.0
+
+[node name="BigHouse" type="Node3D" parent="Map" unique_id=1391885677]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -91, 0, 213.5)
+
+[node name="Floor" type="CSGBox3D" parent="Map/BigHouse" unique_id=1128972391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.75)
+use_collision = true
+size = Vector3(15, 0.5, 17.5)
+material = ExtResource("2_oah0x")
+
+[node name="Floor2" type="CSGBox3D" parent="Map/BigHouse" unique_id=1952062889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 4.75, -0.5)
+use_collision = true
+size = Vector3(12, 0.5, 14)
+material = ExtResource("2_oah0x")
+
+[node name="Floor3" type="CSGBox3D" parent="Map/BigHouse" unique_id=1843500136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0000534, 4.75, -6.5)
+use_collision = true
+size = Vector3(2, 0.5, 2)
+material = ExtResource("2_oah0x")
+
+[node name="Wall" type="CSGBox3D" parent="Map/BigHouse" unique_id=1441881064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.25, 5.5, -0.5000305)
+use_collision = true
+size = Vector3(0.5, 10, 15)
+material = ExtResource("8_wyly5")
+
+[node name="Wall2" type="CSGBox3D" parent="Map/BigHouse" unique_id=618737707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.25, 5.5, -0.5)
+use_collision = true
+size = Vector3(0.5, 10, 15)
+material = ExtResource("8_wyly5")
+
+[node name="Wall3" type="CSGBox3D" parent="Map/BigHouse" unique_id=1069988047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 3, 6.75)
+use_collision = true
+size = Vector3(5.5, 5, 0.5)
+material = ExtResource("8_wyly5")
+
+[node name="Wall4" type="CSGBox3D" parent="Map/BigHouse" unique_id=1722717533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 3, 6.75)
+use_collision = true
+size = Vector3(5.5, 5, 0.5)
+material = ExtResource("8_wyly5")
+
+[node name="Wall7" type="CSGBox3D" parent="Map/BigHouse" unique_id=1120276003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 6.7499084)
+use_collision = true
+size = Vector3(14, 1, 0.5)
+material = ExtResource("8_wyly5")
+
+[node name="Wall8" type="CSGBox3D" parent="Map/BigHouse" unique_id=121547703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 6.749893)
+use_collision = true
+size = Vector3(14, 1, 0.5)
+material = ExtResource("8_wyly5")
+
+[node name="Wall9" type="CSGBox3D" parent="Map/BigHouse" unique_id=1921096011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 6.749893)
+use_collision = true
+size = Vector3(5, 3, 0.5)
+material = ExtResource("8_wyly5")
+
+[node name="Wall10" type="CSGBox3D" parent="Map/BigHouse" unique_id=558982224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 8, 6.749817)
+use_collision = true
+size = Vector3(0.5, 3, 0.5)
+material = ExtResource("8_wyly5")
+
+[node name="Wall11" type="CSGBox3D" parent="Map/BigHouse" unique_id=872610526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 8, 6.749817)
+use_collision = true
+size = Vector3(0.5, 3, 0.5)
+material = ExtResource("8_wyly5")
+
+[node name="Wall6" type="CSGBox3D" parent="Map/BigHouse" unique_id=381010860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5258789e-05, 5.5, -7.75)
+use_collision = true
+size = Vector3(14, 10, 0.5)
+material = ExtResource("8_wyly5")
+
+[node name="Wall5" type="CSGBox3D" parent="Map/BigHouse" unique_id=1078287361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 6.75)
+use_collision = true
+size = Vector3(3, 1, 0.5)
+material = ExtResource("8_wyly5")
+
+[node name="Roof" type="CSGPolygon3D" parent="Map/BigHouse" unique_id=216349410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.5, 8)
+use_collision = true
+polygon = PackedVector2Array(-8.5, 0, 0, 6, 8.5, 0)
+depth = 17.0
+material = ExtResource("2_oah0x")
+
+[node name="Ramp" type="CSGPolygon3D" parent="Map/BigHouse" unique_id=307055320]
+transform = Transform3D(-4.371138e-08, 0, 1, 0, 1, 0, -1, 0, -4.371138e-08, 1.5, 0, 10.5)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 1, 0.5, 1, 0)
+depth = 3.0
+material = ExtResource("2_oah0x")
+
+[node name="Ramp3" type="CSGPolygon3D" parent="Map/BigHouse" unique_id=1149459420]
+transform = Transform3D(-4.371138e-08, 0, 1, 0, 1, 0, -1, 0, -4.371138e-08, 7, 0.5, 4.5)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 10, 4.5, 10, 0)
+depth = 2.0
+material = ExtResource("2_oah0x")
+
+[node name="Ramp2" type="CSGPolygon3D" parent="Map/BigHouse" unique_id=1155010577]
+transform = Transform3D(-4.371138e-08, 0, 1, 0, 1, 0, -1, 0, -4.371138e-08, 7.5, 4.5, 10)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 3, 1, 3, 0)
+depth = 15.0
+material = ExtResource("2_oah0x")
+
+[node name="Railling" type="CSGBox3D" parent="Map/BigHouse" unique_id=797410314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 2.5, 9.4)
+use_collision = true
+size = Vector3(0.25, 4, 0.25)
+material = ExtResource("2_oah0x")
+
+[node name="Railling5" type="CSGBox3D" parent="Map/BigHouse" unique_id=1602531481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 2.5, 9.4)
+use_collision = true
+size = Vector3(0.25, 4, 0.25)
+material = ExtResource("2_oah0x")
+
+[node name="Railling7" type="CSGBox3D" parent="Map/BigHouse" unique_id=1513028966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 2.5, 9.4)
+use_collision = true
+size = Vector3(0.25, 4, 0.25)
+material = ExtResource("2_oah0x")
+
+[node name="Railling8" type="CSGBox3D" parent="Map/BigHouse" unique_id=398072378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 2.5, 9.4)
+use_collision = true
+size = Vector3(0.25, 4, 0.25)
+material = ExtResource("2_oah0x")
+
+[node name="Railling9" type="CSGBox3D" parent="Map/BigHouse" unique_id=185647817]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.525, 1.75, 9.4)
+use_collision = true
+size = Vector3(5.6, 0.25, 0.25)
+material = ExtResource("2_oah0x")
+
+[node name="Railling10" type="CSGBox3D" parent="Map/BigHouse" unique_id=686516299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4749985, 1.75, 9.399994)
+use_collision = true
+size = Vector3(5.6, 0.25, 0.25)
+material = ExtResource("2_oah0x")
+
+[node name="Railling11" type="CSGBox3D" parent="Map/BigHouse" unique_id=1842796562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 1.75, 8.225)
+use_collision = true
+size = Vector3(0.25, 0.25, 2.4)
+material = ExtResource("2_oah0x")
+
+[node name="Railling12" type="CSGBox3D" parent="Map/BigHouse" unique_id=494857806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.35, 1.75, 8.225)
+use_collision = true
+size = Vector3(0.25, 0.25, 2.4)
+material = ExtResource("2_oah0x")
+
+[node name="Railling4" type="CSGBox3D" parent="Map/BigHouse" unique_id=1641666722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 2.5, 9.4)
+use_collision = true
+size = Vector3(0.25, 4, 0.25)
+material = ExtResource("2_oah0x")
+
+[node name="Railling6" type="CSGBox3D" parent="Map/BigHouse" unique_id=890159205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.35, 2.5, 9.4)
+use_collision = true
+size = Vector3(0.25, 4, 0.25)
+material = ExtResource("2_oah0x")
+
+[node name="Light" type="OmniLight3D" parent="Map" unique_id=1257314433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+light_energy = 10.0
+light_bake_mode = 0
+
+[node name="EyeFigure" type="Node3D" parent="Map" unique_id=268900495 node_paths=PackedStringArray("Player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -205.9, 3, 0)
+script = ExtResource("13_upb4y")
+RandomGlitchAudioClips = Array[AudioStream]([ExtResource("18_otbbw"), ExtResource("19_0x2xo"), ExtResource("20_ajdu3"), ExtResource("21_08xqs")])
+Player = NodePath("../../Player")
+
+[node name="Sprite" type="Sprite3D" parent="Map/EyeFigure" unique_id=1275858441]
+transform = Transform3D(4.5, 0, 0, 0, 4.5, 0, 0, 0, 4.5, 0, 1.44, 0)
+billboard = 2
+shaded = true
+double_sided = false
+texture_filter = 2
+texture = ExtResource("13_mjh7x")
+
+[node name="Trigger" type="Area3D" parent="Map/EyeFigure" unique_id=1239535953]
+collision_layer = 2
+collision_mask = 2
+
+[node name="Collision" type="CollisionShape3D" parent="Map/EyeFigure/Trigger" unique_id=1192477272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1999998, 0)
+shape = SubResource("BoxShape3D_mjh7x")
+
+[node name="AudioSour" type="AudioStreamPlayer" parent="Map/EyeFigure" unique_id=1995358657]
+stream = ExtResource("15_u54vs")
+
+[node name="InvisibleCollision" type="StaticBody3D" parent="Map" unique_id=1344958708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Map/InvisibleCollision" unique_id=1132632338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122, 62, -250)
+shape = SubResource("BoxShape3D_otbbw")
+
+[node name="Collision5" type="CollisionShape3D" parent="Map/InvisibleCollision" unique_id=920476178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 243, 62, 0)
+shape = SubResource("BoxShape3D_0x2xo")
+
+[node name="Collision6" type="CollisionShape3D" parent="Map/InvisibleCollision" unique_id=1830977003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -257.5, 62, 0)
+shape = SubResource("BoxShape3D_0x2xo")
+
+[node name="Collision2" type="CollisionShape3D" parent="Map/InvisibleCollision" unique_id=1854827155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -136, 62, -250)
+shape = SubResource("BoxShape3D_otbbw")
+
+[node name="Collision3" type="CollisionShape3D" parent="Map/InvisibleCollision" unique_id=1058172897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -136, 62, 250)
+shape = SubResource("BoxShape3D_otbbw")
+
+[node name="Collision4" type="CollisionShape3D" parent="Map/InvisibleCollision" unique_id=622375241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122, 62, 250)
+shape = SubResource("BoxShape3D_otbbw")
+
+[connection signal="body_entered" from="Map/EyeFigure/Trigger" to="Map/EyeFigure" method="OnTriggerEnter"]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://blggopla1kpq3"
+path="res://.godot/imported/The Dead Nintendo Wii.ogg-a151bc6ae0c2cb27ecab2d36c6f33080.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/The Dead Nintendo Wii.ogg"
+dest_files=["res://.godot/imported/The Dead Nintendo Wii.ogg-a151bc6ae0c2cb27ecab2d36c6f33080.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
