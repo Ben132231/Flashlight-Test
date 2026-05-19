@@ -1,4 +1,4 @@
-# ![](ReadMeImages/Game-Title.png)
+# (GameTitle.png)
 
 [![Game Link](READMEAssets/itchio-button.png)](https://ben132231.itch.io/ben132231s-vr-rooms-game-old)
 [![Original Unity Version](READMEAssets/unity-version-button.png)](https://ben132231.itch.io/ben132231s-vr-rooms-game-old)
@@ -18,4 +18,4 @@ Godot 4.6.2 : https://godotengine.org/download/archive/4.6.2-stable/
 This project is under CC0 1.0 Universal. (https://creativecommons.org/publicdomain/zero/1.0/)
 
 #
-![](READMEAssets/Ben132231s-Games-Logo.png)
+![https://ben132231.itch.io/](READMEAssets/Ben132231s-Games-Logo.png)
